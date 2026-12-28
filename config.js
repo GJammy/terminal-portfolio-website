@@ -26,7 +26,6 @@ window.SITE = {
     ['Course',     'Computer Science, 2nd year'],
     ['Languages',  'C, Java, Python'],
     ['Interests',  'operating systems, FPGAs'],
-    ['Shell',      'bash'],
     ['Resolution', () => `${screen.width || innerWidth}x${screen.height || innerHeight}`],
     ['Status',     'looking for a placement'],
   ],
