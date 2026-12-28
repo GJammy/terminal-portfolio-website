@@ -2,9 +2,9 @@
 // terminal.js reads it; you shouldn't need to touch that file to customise anything.
 
 window.SITE = {
-  // ---- who you are (printed by `whoami` and `ls ~/links`) ----
+  // ---- who you are (printed by `whoami`, `neofetch` and `ls ~/links`) ----
   name: 'lewis',
-  superscript: '3',          
+  superscript: '3',           // the little ³ after the name; '' to hide
   bio: 'Second-year Computer Science student at UOY. C, Java, Python, OS, FPGA',
   note: '# looking for a placement. Contact me',   // dim line under the bio; '' to hide
   photo: 'photo.jpg',          // put a square-ish photo next to index.html; a drawn placeholder shows if it's missing
@@ -12,21 +12,35 @@ window.SITE = {
   photoPixels: 96,             // dither resolution: lower is chunkier
 
   links: [
-    {name: 'email',    href: 'mailto:lewis@lewislewislewis.com', show: 'lewis@lewislewislewis.com'},
-    {name: 'github',   href: 'https://github.com/',              show: 'github.com/…'},
-    {name: 'linkedin', href: 'https://www.linkedin.com/',        show: 'linkedin.com/in/…'}
+    {name: 'email',    href: 'mailto:lewis@lewislewislewis.com',          show: 'lewis@lewislewislewis.com'},
+    {name: 'github',   href: 'https://github.com/GJammy',                 show: 'github.com/GJammy'},
+    {name: 'linkedin', href: 'https://www.linkedin.com/in/lewisjandrews/', show: 'linkedin.com/in/lewisjandrews'}
+  ],
+
+  // ---- neofetch: the system-info card the left pane opens with ----
+  // value can be text, or a function that works it out when the card is drawn
+  fetch: [
+    ['OS',         'lewisOS³'],
+    ['Host',       'lewislewislewis.com'],
+    ['Uni',        'University of York'],
+    ['Course',     'Computer Science, 2nd year'],
+    ['Languages',  'C, Java, Python'],
+    ['Interests',  'operating systems, FPGAs'],
+    ['Shell',      'bash'],
+    ['Resolution', () => `${screen.width || innerWidth}x${screen.height || innerHeight}`],
+    ['Status',     'looking for a placement'],
   ],
 
   // ---- the terminals ----
   prompt: 'lewis@lll:~$',
-  leftPane: ['whoami', 'ls ~/links'],          // what the read-only left pane runs on load
+  leftPane: ['neofetch', 'ls ~/links'],         // what the read-only left pane runs on load
   rightPane: ['cat lewis.py', 'python3 lewis.py'], // what the interactive right pane runs on load
   buttons: [                                   // tap-to-run buttons under the right pane
     {label: 'lewis.py', cmd: 'python3 lewis.py'},
     {label: 'help',     cmd: 'help'},
     {label: 'clear',    cmd: 'clear'}
   ],
-  statusBar: ['[lll] lewis³', '0:whoami 1:bash*'],  // left and middle of the bottom bar; the clock goes on the right
+  statusBar: ['[lll] lewis³', '0:neofetch 1:bash*'],  // left and middle of the bottom bar; the clock goes on the right
 
   // ---- python3 lewis.py [n] ----
   cube: {

@@ -168,7 +168,7 @@
     const grid = t.html(Array.from({length: N * N}, (_, i) =>
       `<button data-i="${i}" aria-label="cell ${i % N + 1}, ${Math.floor(i / N) + 1}"></button>`).join(''));
     grid.className = 'pf';
-    grid.style.setProperty('--size', N);
+    grid.style.setProperty('--cols', N);
     const cells = [...grid.children];
     const stat = t.text('');
     const mark = (c, cls, ch) => { cells[c].className = cls; cells[c].textContent = ch; };
@@ -212,16 +212,33 @@
     solve();
   }
 
-  // ---------- whoami and links: built from config.js, the same in both panes ----------
-  function whoami(t) {
+  // ---------- whoami, neofetch and links: built from config.js, the same in both panes ----------
+  function photoCanvas() {
     const pic = el('canvas', {className: 'pic', width: PX, height: PX});
     pic.setAttribute('role', 'img');
     pic.setAttribute('aria-label', SITE.photoAlt);
+    return pic;
+  }
+
+  function whoami(t) {
     const h = el('h2', {textContent: SITE.name});
     if (SITE.superscript) h.append(el('sup', {textContent: SITE.superscript}));
-    const box = el('div', {}, el('div', {className: 'who'}, pic, h), el('p', {className: 'bio', textContent: SITE.bio}));
+    const box = el('div', {}, el('div', {className: 'who'}, photoCanvas(), h), el('p', {className: 'bio', textContent: SITE.bio}));
     if (SITE.note) box.append(el('p', {className: 'dim', textContent: SITE.note}));
     t.add(box);
+    paintPics();
+  }
+
+  const SWATCHES = ['--bg', '--dark', '--dim', '--g', '--hi'];   // the theme, like neofetch's colour blocks
+  function neofetch(t) {
+    const user = SITE.prompt.split(':')[0];                         // lewis@lll
+    const info = el('div', {className: 'fetch-info'},
+      el('p', {className: 'user', textContent: user}),
+      el('p', {className: 'dim', textContent: '-'.repeat(user.length)}),
+      ...SITE.fetch.map(([key, value]) =>
+        el('p', {}, el('span', {className: 'k', textContent: `${key}: `}), typeof value === 'function' ? value() : value)),
+      el('div', {className: 'swatches'}, ...SWATCHES.map(v => { const i = el('i'); i.style.background = `var(${v})`; return i; })));
+    t.add(el('div', {className: 'fetch'}, photoCanvas(), info));
     paintPics();
   }
   const links = t => t.add(el('ul', {className: 'links'}, ...SITE.links.map(l =>
@@ -233,6 +250,7 @@
     ['cat lewis.py', 'show the code'],
     ['optimise', 'make it O(1)'],
     ['pathfind', 'build walls, watch BFS find a way'],
+    ['neofetch', 'system info, sort of'],
     ['whoami', 'about me'],
     ['ls ~/links', SITE.links.map(l => l.name).join(', ')],
     ['clear', 'clear the screen']
@@ -241,6 +259,7 @@
   const C = {
     help: (a, t) => { t.html(HELP.map(([c, d]) => `<span>${esc(c)}</span><span class="dim">${esc(d)}</span>`).join('')).className = 'help'; },
     whoami: (a, t) => whoami(t),
+    neofetch: (a, t) => neofetch(t),
     ls: (a, t) => {
       const dir = (a[0] || '').replace(/^~\/?/, '').replace(/\/$/, '');
       if (dir === 'links') return links(t);

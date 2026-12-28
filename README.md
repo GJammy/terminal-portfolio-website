@@ -4,7 +4,7 @@ The source for [lewislewislewis.com](https://lewislewislewis.com): a personal ho
 
 There are two terminal panes, both built from the same small engine:
 
-- **Left** runs `whoami` and `ls ~/links` on its own, then ends with `[process completed]`.
+- **Left** runs `neofetch` and `ls ~/links` on its own, then ends with `[process completed]`.
 - **Right** shows `lewis.py`, a triple-nested loop, runs it, and then hands you the prompt.
 
 ```python
@@ -24,7 +24,8 @@ The output is drawn as `n` blocks (one per `i`), each `n × n` (rows `j`, column
 | `cat lewis.py` | show the code |
 | `optimise` | rewrite it as O(1), which prints only one name |
 | `pathfind` | a grid game: tap cells to build walls and watch breadth-first search find a way from `L` to `@`. Try to make the path as long as you can |
-| `whoami`, `ls ~/links` | the same output as the left pane |
+| `neofetch`, `ls ~/links` | the same output as the left pane |
+| `whoami` | photo, name and a one-line bio |
 | `clear`, `help` | what you'd expect |
 
 There are a few more for anyone who pokes around. History (↑ ↓), Tab completion and Ctrl+C all work.
@@ -45,6 +46,7 @@ No build step, no dependencies. The only thing loaded from outside is the VT323 
 
 Almost everything lives in **`config.js`**:
 
+- `fetch`: the `neofetch` card, as `[key, value]` pairs. A value can be a function, worked out when the card is drawn (that's how `Resolution` shows the visitor's screen).
 - `name`, `bio`, `note`, `links`: what `whoami` and `ls ~/links` print, in both panes.
 - `photo`: drop a square-ish image next to `index.html` as `photo.jpg`. It's centre-cropped and dithered to the theme colours automatically. `photoPixels` sets how chunky the dither is.
 - `prompt`, `statusBar`: the `lewis@lll:~$` prompt and the bottom bar text.
@@ -52,7 +54,7 @@ Almost everything lives in **`config.js`**:
 - `buttons`: the tap-to-run buttons under the right pane (handy on phones).
 - `cube`, `pathfind`, `timing`: every number the animations use: max n, when the warning shows, grid size, wall count, typing speed and so on.
 
-**Colours:** edit the variables at the top of `style.css`. The photo dither picks up `--g` and `--bg`, so it always matches.
+**Colours and size:** edit the variables at the top of `style.css`. The photo dither picks up `--g` and `--bg`, so it always matches, and `--text` sets how the text scales with the window.
 
 **Page title and description:** edit `<title>` and `<meta name="description">` in `index.html`.
 
