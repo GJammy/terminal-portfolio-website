@@ -1,0 +1,16 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+
+# editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# local tooling, if you ever add any
+node_modules/
+.env
+.wrangler/

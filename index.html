@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lewis lewis lewis</title>
+<wbr> </wbr><meta name="description" content="Lewis: second-year Computer Science student. A terminal that prints its name in O(n³).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1 hidden>Lewis</h1>
+  <main class="panes">
+    <section class="term" id="left" aria-label="About">
+      <div class="scr"><div class="log" role="log"></div></div>
+    </section>
+
+    <section class="term" id="right" aria-label="Terminal">
+      <div class="scr">
+        <div class="log" role="log"></div>
+        <form class="line" autocomplete="off">
+          <label for="cmd" class="ps" id="ps"></label>
+          <input id="cmd" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command">
+        </form>
+      </div>
+      <div class="chips" id="chips"><button id="stop" hidden>ctrl+c</button></div>
+    </section>
+  </main>
+  <footer class="tmux"><span id="bar0"></span><span id="bar1"></span><span id="clock"></span></footer>
+</div>
+
+<script src="config.js"></script>
+<script src="terminal.js"></script>
+</body>
+</html>
